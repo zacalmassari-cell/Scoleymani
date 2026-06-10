@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Scoleymani Solicitors — AI-Powered Immigration Law</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --pink-100: #fff0f5;
+    --pink-200: #ffd6e7;
+    --pink-300: #ffb3d1;
+    --pink-400: #ff8fb8;
+    --pink-500: #f472a8;
+    --pink-deep: #e85d9a;
+    --gold-100: #fdf8ec;
+    --gold-200: #f5e6b8;
+    --gold-400: #d4a847;
+    --gold-500: #b8902e;
+    --gold-600: #9a7520;
+    --white: #ffffff;
+    --cream: #fffbf8;
+    --text-dark: #2a1a22;
+    --text-mid: #5a3a4a;
+    --text-light: #9a7a8a;
+    --shadow-soft: 0 8px 40px rgba(244,114,168,0.12);
+    --shadow-card: 0 4px 24px rgba(180,100,130,0.10);
+    --radius: 20px;
+    --radius-sm: 12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── PARTICLES ── */
+  #particle-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(212,168,71,0.15);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 30px rgba(244,114,168,0.12); }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    user-select: none;
+    transition: color 0.2s;
+  }
+  .nav-logo span { color: var(--gold-500); }
+  .nav-logo:hover { color: var(--pink-deep); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+    align-items: center;
+  }
+  .nav-links a {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--pink-deep); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--pink-400), var(--pink-deep));
+    color: white !important;
+    padding: 10px 24px;
+    border-radius: 50px;
+    box-shadow: 0 4px 16px rgba(244,114,168,0.35);
+    transition: transform 0.2s, box-shadow 0.2s !important;
+  }
+  .nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(244,114,168,0.45) !important;
+    color: white !important;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .hero-bg-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .blob-1 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--pink-300), transparent);
+    top: -100px; right: -100px;
+    animation: floatBlob 8s ease-in-out infinite;
+  }
+  .blob-2 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, var(--gold-200), transparent);
+    bottom: -80px; left: -80px;
+    animation: floatBlob 10s ease-in-out infinite reverse;
+  }
+  .blob-3 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, var(--pink-200), transparent);
+    top: 40%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: floatBlob 6s ease-in-out infinite;
+  }
+
+  @keyframes floatBlob {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(255,214,231,0.8), rgba(245,230,184,0.8));
+    border: 1px solid var(--gold-200);
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--gold-600);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    backdrop-filter: blur(10px);
+    animation: fadeSlideUp 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    animation: fadeSlideUp 0.9s ease 0.1s both;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--pink-deep);
+    font-weight: 400;
+  }
+  .hero-title .gold-word {
+    color: var(--gold-500);
+    font-weight: 600;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text-mid);
+    margin-bottom: 32px;
+    animation: fadeSlideUp 1s ease 0.2s both;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--text-mid);
+    max-width: 560px;
+    margin: 0 auto 48px;
+    line-height: 1.75;
+    animation: fadeSlideUp 1s ease 0.3s both;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeSlideUp 1s ease 0.4s both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--pink-400), var(--pink-deep));
+    color: white;
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 32px rgba(244,114,168,0.4);
+    transition: transform 0.25s, box-shadow 0.25s;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(244,114,168,0.5);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    color: var(--text-dark);
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1.5px solid var(--pink-200);
+    cursor: pointer;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.25s, border-color 0.25s;
+  }
+  .btn-secondary:hover {
+    transform: translateY(-2px);
+    border-color: var(--pink-400);
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    margin-top: 72px;
+    animation: fadeSlideUp 1s ease 0.5s both;
+  }
+  .stat { text-align: center; }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: var(--pink-deep);
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+
+  /* ── FLOATING ELEMENTS ── */
+  .float-element {
+    position: fixed;
+    animation: gentleFloat 4s ease-in-out infinite;
+    z-index: 50;
+    pointer-events: all;
+    cursor: pointer;
+  }
+
+  .shake-shack-btn {
+    bottom: 100px;
+    left: 24px;
+    background: white;
+    border: 2px solid var(--pink-200);
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    box-shadow: 0 4px 20px rgba(244,114,168,0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+    z-index: 999;
+  }
+  .shake-shack-btn:hover {
+    transform: scale(1.15);
+    box-shadow: 0 8px 28px rgba(244,114,168,0.35);
+  }
+
+  .secret-btn {
+    position: fixed;
+    bottom: 170px;
+    left: 24px;
+    background: linear-gradient(135deg, var(--pink-300), var(--pink-400));
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(244,114,168,0.4);
+    animation: pinkPulse 2s ease-in-out infinite;
+    z-index: 999;
+    letter-spacing: 0.02em;
+  }
+
+  @keyframes pinkPulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(244,114,168,0.4); transform: scale(1); }
+    50% { box-shadow: 0 4px 35px rgba(244,114,168,0.7); transform: scale(1.05); }
+  }
+
+  @keyframes gentleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-500);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+  }
+  .section-title em { font-style: italic; color: var(--pink-deep); }
+
+  .section-body {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.75;
+    max-width: 580px;
+  }
+
+  /* ── AI FEATURE SECTION ── */
+  #ai-features {
+    padding: 100px 48px;
+    background: linear-gradient(180deg, var(--cream) 0%, var(--pink-100) 100%);
+  }
+
+  .ai-features-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .feature-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .feature-card {
+    background: white;
+    border: 1px solid rgba(212,168,71,0.12);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.3s, box-shadow 0.3s;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .feature-card.visible {
+    animation: cardReveal 0.6s ease forwards;
+  }
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(244,114,168,0.18);
+  }
+
+  @keyframes cardReveal {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .feature-icon {
+    font-size: 1.8rem;
+    margin-bottom: 14px;
+    display: block;
+  }
+  .feature-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+  .feature-card p {
+    font-size: 0.83rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  .feature-card.highlight {
+    background: linear-gradient(135deg, var(--pink-100), white);
+    border-color: var(--pink-200);
+    grid-column: span 2;
+  }
+
+  /* ── SERVICES ── */
+  #services {
+    padding: 100px 48px;
+    background: white;
+  }
+
+  .services-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .services-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .service-card {
+    background: var(--cream);
+    border: 1px solid var(--pink-100);
+    border-radius: var(--radius);
+    padding: 36px 30px;
+    transition: all 0.35s;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  .service-card.visible {
+    animation: cardReveal 0.6s ease forwards;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 0;
+    background: linear-gradient(180deg, var(--pink-400), var(--gold-400));
+    transition: height 0.35s;
+    border-radius: 4px 0 0 4px;
+  }
+  .service-card:hover::before { height: 100%; }
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(244,114,168,0.15);
+    border-color: var(--pink-200);
+    background: white;
+  }
+
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+  }
+  .service-card p {
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+  .service-tag {
+    display: inline-block;
+    background: var(--pink-100);
+    color: var(--pink-deep);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 4px 12px;
+    border-radius: 50px;
+    text-transform: uppercase;
+  }
+
+  /* ── HOW IT WORKS ── */
+  #how-it-works {
+    padding: 100px 48px;
+    background: linear-gradient(180deg, var(--pink-100) 0%, var(--gold-100) 100%);
+  }
+
+  .how-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 64px;
+    position: relative;
+  }
+
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 36px; left: 12%; right: 12%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--pink-200), var(--gold-200), var(--pink-200));
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 0 16px;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .step.visible {
+    animation: cardReveal 0.6s ease forwards;
+  }
+
+  .step-dot {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid var(--pink-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 20px rgba(244,114,168,0.15);
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+  }
+
+  .step h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+  .step p {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials {
+    padding: 100px 48px;
+    background: white;
+  }
+
+  .testimonials-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .testimonials-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .testimonial-card {
+    background: var(--cream);
+    border: 1px solid var(--pink-100);
+    border-radius: var(--radius);
+    padding: 36px 30px;
+    position: relative;
+    transition: transform 0.3s;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .testimonial-card.visible {
+    animation: cardReveal 0.6s ease forwards;
+  }
+  .testimonial-card:hover { transform: translateY(-4px); }
+
+  .testimonial-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    color: var(--pink-300);
+    line-height: 0.5;
+    margin-bottom: 16px;
+  }
+
+  .testimonial-text {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.75;
+    font-style: italic;
+    margin-bottom: 24px;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .author-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-200), var(--gold-200));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .author-name {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--text-dark);
+  }
+  .author-role {
+    font-size: 0.78rem;
+    color: var(--text-light);
+  }
+  .stars { color: var(--gold-400); font-size: 0.75rem; letter-spacing: 2px; }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 100px 48px;
+    background: linear-gradient(180deg, var(--pink-100) 0%, white 100%);
+  }
+
+  .contact-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 400;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  .contact-info h2 em { font-style: italic; color: var(--pink-deep); }
+  .contact-info p {
+    font-size: 0.93rem;
+    color: var(--text-mid);
+    line-height: 1.75;
+    margin-bottom: 36px;
+  }
+
+  .contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .contact-detail-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--pink-100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .contact-detail-text strong {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .contact-detail-text span {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+  }
+
+  .contact-form {
+    background: white;
+    border: 1px solid var(--pink-100);
+    border-radius: var(--radius);
+    padding: 40px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--cream);
+    border: 1.5px solid var(--pink-100);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--pink-400);
+    box-shadow: 0 0 0 3px rgba(244,114,168,0.1);
+  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-group select { cursor: pointer; }
+
+  .form-submit {
+    width: 100%;
+    padding: 16px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, var(--pink-400), var(--pink-deep));
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    box-shadow: 0 8px 28px rgba(244,114,168,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .form-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 36px rgba(244,114,168,0.45);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-dark);
+    padding: 60px 48px 32px;
+    color: rgba(255,255,255,0.7);
+    position: relative;
+    overflow: hidden;
+  }
+  footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--pink-400), var(--gold-400), var(--pink-400));
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .footer-brand h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 12px;
+  }
+  .footer-brand h3 span { color: var(--gold-400); }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; max-width: 280px; }
+
+  .footer-col h4 {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: white;
+    margin-bottom: 16px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--pink-300); }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-bottom p { font-size: 0.8rem; }
+  .footer-easter {
+    font-size: 0.8rem;
+    color: var(--pink-300);
+    opacity: 0;
+    transition: opacity 1s;
+    font-style: italic;
+  }
+
+  /* ── CHAT WIDGET ── */
+  .chat-widget {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  .chat-bubble {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-400), var(--pink-deep));
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 28px rgba(244,114,168,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: transform 0.25s, box-shadow 0.25s;
+    animation: pinkPulse 3s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  .chat-bubble:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 36px rgba(244,114,168,0.55);
+  }
+
+  .chat-panel {
+    display: none;
+    flex-direction: column;
+    width: 360px;
+    height: 520px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(180,100,130,0.2);
+    border: 1px solid var(--pink-100);
+    overflow: hidden;
+  }
+  .chat-panel.open {
+    display: flex;
+    animation: chatOpen 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+
+  @keyframes chatOpen {
+    from { opacity: 0; transform: scale(0.85) translateY(20px); transform-origin: bottom right; }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .chat-header {
+    padding: 18px 20px;
+    background: linear-gradient(135deg, var(--pink-400), var(--pink-deep));
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .chat-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .chat-header-text { flex: 1; }
+  .chat-header-text strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: white;
+  }
+  .chat-header-text span {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.8);
+  }
+  .chat-status {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #7fff7f;
+    box-shadow: 0 0 8px rgba(127,255,127,0.5);
+    margin-left: 4px;
+    display: inline-block;
+  }
+  .chat-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+    padding: 4px;
+  }
+  .chat-close:hover { opacity: 1; }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--cream);
+  }
+  .chat-messages::-webkit-scrollbar { width: 4px; }
+  .chat-messages::-webkit-scrollbar-track { background: transparent; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--pink-200); border-radius: 2px; }
+
+  .chat-msg {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    animation: msgIn 0.25s ease;
+  }
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .chat-msg.bot {
+    background: white;
+    color: var(--text-dark);
+    border: 1px solid var(--pink-100);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+  .chat-msg.user {
+    background: linear-gradient(135deg, var(--pink-400), var(--pink-deep));
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+
+  .chat-typing {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 14px;
+    background: white;
+    border: 1px solid var(--pink-100);
+    border-radius: 16px;
+    border-bottom-left-radius: 4px;
+    align-self: flex-start;
+    max-width: 85%;
+  }
+  .chat-typing.show { display: flex; }
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--pink-300);
+    animation: typingDot 1.2s ease-in-out infinite;
+  }
+  .dot:nth-child(2) { animation-delay: 0.2s; }
+  .dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typingDot {
+    0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+    40% { transform: translateY(-6px); opacity: 1; }
+  }
+
+  .chat-footer {
+    padding: 12px 16px;
+    background: white;
+    border-top: 1px solid var(--pink-100);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .chat-input {
+    flex: 1;
+    background: var(--cream);
+    border: 1.5px solid var(--pink-100);
+    border-radius: 50px;
+    padding: 10px 16px;
+    font-size: 0.85rem;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .chat-input:focus { border-color: var(--pink-400); }
+  .chat-send {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-400), var(--pink-deep));
+    border: none;
+    cursor: pointer;
+    color: white;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .chat-send:hover { transform: scale(1.1); }
+
+  /* ── CONFETTI / HEARTS ── */
+  .heart-burst {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    font-size: 1.5rem;
+    animation: heartFly 1.5s ease-out forwards;
+  }
+  @keyframes heartFly {
+    0% { transform: translate(0,0) scale(0.5); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(1.5); opacity: 0; }
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: white;
+    border: 1.5px solid var(--pink-200);
+    border-radius: 50px;
+    padding: 14px 28px;
+    font-size: 0.92rem;
+    color: var(--text-dark);
+    box-shadow: 0 8px 32px rgba(244,114,168,0.25);
+    z-index: 99999;
+    opacity: 0;
+    transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    pointer-events: none;
+    text-align: center;
+    max-width: 340px;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ── SECRET MODAL ── */
+  .secret-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(42,26,34,0.7);
+    backdrop-filter: blur(8px);
+    z-index: 99998;
+    align-items: center;
+    justify-content: center;
+  }
+  .secret-modal.open { display: flex; }
+  .secret-modal-box {
+    background: white;
+    border-radius: 28px;
+    padding: 48px 52px;
+    text-align: center;
+    max-width: 440px;
+    width: 90%;
+    box-shadow: 0 24px 80px rgba(244,114,168,0.25);
+    border: 2px solid var(--pink-200);
+    animation: modalPop 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    position: relative;
+  }
+  @keyframes modalPop {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .secret-modal-box .modal-emoji {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 16px;
+    animation: gentleFloat 2s ease-in-out infinite;
+  }
+  .secret-modal-box h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .secret-modal-box p {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  .secret-modal-box .pink-highlight { color: var(--pink-deep); font-weight: 600; }
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 20px;
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--text-light);
+    transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--text-dark); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── REVEAL ON SCROLL ── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── AI SECTION DIVIDER ── */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--pink-200), var(--gold-200), var(--pink-200), transparent);
+    margin: 0;
+  }
+
+  /* ── TEAM STRIP ── */
+  #team {
+    padding: 80px 48px;
+    background: var(--cream);
+    text-align: center;
+  }
+  .team-strip {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-top: 48px;
+  }
+  .team-card {
+    background: white;
+    border: 1px solid var(--pink-100);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    width: 200px;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.3s;
+  }
+  .team-card:hover { transform: translateY(-4px); }
+  .team-avatar {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    margin: 0 auto 14px;
+    background: linear-gradient(135deg, var(--pink-200), var(--gold-200));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    border: 3px solid white;
+    box-shadow: 0 4px 16px rgba(244,114,168,0.2);
+  }
+  .team-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+  .team-card span { font-size: 0.78rem; color: var(--text-light); }
+
+  /* ── RESPONSIVE BASICS ── */
+  @media (max-width: 900px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .ai-features-inner { grid-template-columns: 1fr; gap: 40px; }
+    .contact-inner { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .steps::before { display: none; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    #ai-features, #services, #how-it-works, #testimonials, #contact, #team { padding: 72px 20px; }
+  }
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; gap: 16px; }
+    .feature-cards { grid-template-columns: 1fr; }
+    .feature-card.highlight { grid-column: span 1; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .chat-panel { width: calc(100vw - 48px); }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  }
+
+  /* quick link colours in footer */
+  a { color: inherit; }
+</style>
+</head>
+<body>
+
+<!-- Particle canvas -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- Navigation -->
+<nav id="main-nav">
+  <div class="nav-logo" id="firm-name-logo">Scoleymani <span>Solicitors</span></div>
+  <ul class="nav-links">
+    <li><a href="#ai-features">AI Features</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact" class="nav-cta">Book a Consultation</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-bg-blob blob-1"></div>
+  <div class="hero-bg-blob blob-2"></div>
+  <div class="hero-bg-blob blob-3"></div>
+
+  <div>
+    <div class="hero-badge">✦ AI-Powered Immigration Law ✦</div>
+    <h1 class="hero-title">
+      Your Path to the UK,<br/>
+      <em>Guided with Precision</em>
+    </h1>
+    <p class="hero-subtitle">Immigration law that works as hard as you do.</p>
+    <p class="hero-desc">
+      Scoleymani Solicitors combines decades of immigration expertise with cutting-edge AI to deliver faster, smarter, and more personalised legal support — from visa applications to indefinite leave to remain.
+    </p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">🌸 Book Free Consultation</a>
+      <a href="#services" class="btn-secondary">Explore Services →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-number">2,400+</span><div class="stat-label">Cases Won</div></div>
+      <div class="stat"><span class="stat-number">98%</span><div class="stat-label">Success Rate</div></div>
+      <div class="stat"><span class="stat-number">14+</span><div class="stat-label">Years Experience</div></div>
+      <div class="stat"><span class="stat-number">60+</span><div class="stat-label">Countries Served</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AI Features -->
+<div class="section-divider"></div>
+<section id="ai-features">
+  <div class="ai-features-inner">
+    <div>
+      <span class="section-label">✦ Intelligence at Every Step</span>
+      <h2 class="section-title">Immigration law,<br/><em>reimagined with AI</em></h2>
+      <p class="section-body">
+        Our proprietary AI assistant works alongside our legal team to analyse your case, predict outcomes, track application timelines, and keep you informed every step of the way — in plain English, not legalese.
+      </p>
+      <br/><br/>
+      <a href="#contact" class="btn-primary">Meet Your AI Assistant →</a>
+    </div>
+    <div class="feature-cards">
+      <div class="feature-card" data-delay="0">
+        <span class="feature-icon">🧠</span>
+        <h3>Smart Case Analysis</h3>
+        <p>AI reviews your documents in minutes, flagging issues before they become problems.</p>
+      </div>
+      <div class="feature-card" data-delay="100">
+        <span class="feature-icon">📊</span>
+        <h3>Outcome Prediction</h3>
+        <p>Machine learning models trained on 10,000+ UK immigration cases inform every decision.</p>
+      </div>
+      <div class="feature-card" data-delay="200">
+        <span class="feature-icon">⏰</span>
+        <h3>Real-Time Tracking</h3>
+        <p>Live updates on application progress, UKVI processing times, and next steps.</p>
+      </div>
+      <div class="feature-card" data-delay="300">
+        <span class="feature-icon">🔒</span>
+        <h3>Bank-Grade Security</h3>
+        <p>Your data is encrypted end-to-end. We comply with UK GDPR in every interaction.</p>
+      </div>
+      <div class="feature-card highlight" data-delay="400">
+        <span class="feature-icon">✨</span>
+        <h3>24/7 AI Support — Always On</h3>
+        <p>Our AI assistant is available round the clock to answer questions, review documents, and escalate complex queries to your dedicated solicitor. You're never alone in the process.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<div class="section-divider"></div>
+<section id="services">
+  <div class="services-inner">
+    <div class="services-header reveal">
+      <span class="section-label">✦ What We Do</span>
+      <h2 class="section-title">Every visa. Every visa. <em>Every person.</em></h2>
+      <p class="section-body" style="margin: 0 auto;">From skilled worker visas to citizenship applications, we handle the full spectrum of UK immigration law with the care your case deserves.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card" data-delay="0">
+        <span class="service-icon">💼</span>
+        <h3>Skilled Worker Visa</h3>
+        <p>Expert guidance on Skilled Worker applications, Certificate of Sponsorship requirements, and salary thresholds for all occupations.</p>
+        <span class="service-tag">Work</span>
+      </div>
+      <div class="service-card" data-delay="100">
+        <span class="service-icon">👨‍👩‍👧</span>
+        <h3>Family Visas</h3>
+        <p>Spouse visas, fiancé visas, dependent children, and family reunification — reuniting families with precision and care.</p>
+        <span class="service-tag">Family</span>
+      </div>
+      <div class="service-card" data-delay="200">
+        <span class="service-icon">🎓</span>
+        <h3>Student & Graduate Visas</h3>
+        <p>Student visa applications, CAS verification, Graduate Route applications, and switching from study to work.</p>
+        <span class="service-tag">Study</span>
+      </div>
+      <div class="service-card" data-delay="300">
+        <span class="service-icon">🌍</span>
+        <h3>Indefinite Leave to Remain</h3>
+        <p>Long residency ILR applications, continuous residence assessments, and preparation for the Life in the UK test.</p>
+        <span class="service-tag">Settlement</span>
+      </div>
+      <div class="service-card" data-delay="400">
+        <span class="service-icon">🏛️</span>
+        <h3>British Citizenship</h3>
+        <p>Naturalisation applications, citizenship by registration, good character assessments, and ceremony preparation.</p>
+        <span class="service-tag">Citizenship</span>
+      </div>
+      <div class="service-card" data-delay="500">
+        <span class="service-icon">🏢</span>
+        <h3>Business & Investor Visas</h3>
+        <p>Innovator Founder visas, Global Talent, Scale-up visas, and UK Expansion Worker routes for ambitious professionals.</p>
+        <span class="service-tag">Business</span>
+      </div>
+      <div class="service-card" data-delay="600">
+        <span class="service-icon">⚖️</span>
+        <h3>Appeals & Tribunals</h3>
+        <p>Robust representation at immigration tribunals, judicial reviews, and SSHD appeals — fighting for your right to remain.</p>
+        <span class="service-tag">Legal</span>
+      </div>
+      <div class="service-card" data-delay="700">
+        <span class="service-icon">🛡️</span>
+        <h3>Asylum & Protection</h3>
+        <p>Compassionate, expert support for asylum seekers, humanitarian protection claims, and human rights applications.</p>
+        <span class="service-tag">Protection</span>
+      </div>
+      <div class="service-card" data-delay="800">
+        <span class="service-icon">✈️</span>
+        <h3>ETA & Visit Visas</h3>
+        <p>UK Electronic Travel Authorisation, Standard Visitor visas, multiple-entry, and complex nationality cases handled seamlessly.</p>
+        <span class="service-tag">Visitor</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<div class="section-divider"></div>
+<section id="how-it-works">
+  <div class="how-inner">
+    <div class="reveal">
+      <span class="section-label">✦ The Process</span>
+      <h2 class="section-title">From first message to <em>visa granted</em></h2>
+      <p class="section-body" style="margin: 0 auto;">We have refined our process so that you spend less time worrying and more time planning your future in the UK.</p>
+    </div>
+    <div class="steps">
+      <div class="step" data-delay="0">
+        <div class="step-dot">💬</div>
+        <h3>Free Consultation</h3>
+        <p>A 30-minute call with your dedicated solicitor to assess your situation and map the best route.</p>
+      </div>
+      <div class="step" data-delay="150">
+        <div class="step-dot">🤖</div>
+        <h3>AI Case Review</h3>
+        <p>Our AI analyses your documents, flags any risks, and generates a tailored application strategy.</p>
+      </div>
+      <div class="step" data-delay="300">
+        <div class="step-dot">📝</div>
+        <h3>Application Build</h3>
+        <p>We prepare every document, form, and supporting evidence to the highest standard.</p>
+      </div>
+      <div class="step" data-delay="450">
+        <div class="step-dot">🌸</div>
+        <h3>Decision & Beyond</h3>
+        <p>We track your application to approval, and stay with you for renewals and extensions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<div class="section-divider"></div>
+<section id="testimonials">
+  <div class="testimonials-inner">
+    <div class="testimonials-header reveal">
+      <span class="section-label">✦ Client Stories</span>
+      <h2 class="section-title">Real people. <em>Real outcomes.</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card" data-delay="0">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Scoleymani Solicitors made what felt like an impossible process feel entirely manageable. My ILR was approved first time — I cannot recommend them highly enough.</p>
+        <div class="stars">★★★★★</div>
+        <div style="height:12px"></div>
+        <div class="testimonial-author">
+          <div class="author-avatar">🇳🇬</div>
+          <div>
+            <div class="author-name">Adaeze O.</div>
+            <div class="author-role">Indefinite Leave to Remain</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card" data-delay="150">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">The AI chat assistant answered my questions at 2am when I was panicking about my visa deadline. And then a real solicitor followed up the next morning. World class service.</p>
+        <div class="stars">★★★★★</div>
+        <div style="height:12px"></div>
+        <div class="testimonial-author">
+          <div class="author-avatar">🇮🇳</div>
+          <div>
+            <div class="author-name">Vikram S.</div>
+            <div class="author-role">Skilled Worker Visa</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card" data-delay="300">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">After two rejections with another firm, Scoleymani reviewed everything and found the error immediately. We won our appeal. They are genuinely exceptional at what they do.</p>
+        <div class="stars">★★★★★</div>
+        <div style="height:12px"></div>
+        <div class="testimonial-author">
+          <div class="author-avatar">🇬🇭</div>
+          <div>
+            <div class="author-name">Kwame A.</div>
+            <div class="author-role">Immigration Appeal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<div class="section-divider"></div>
+<section id="team">
+  <div class="reveal">
+    <span class="section-label">✦ Our Team</span>
+    <h2 class="section-title">The people <em>behind the cases</em></h2>
+  </div>
+  <div class="team-strip">
+    <div class="team-card reveal">
+      <div class="team-avatar">👩🏽‍⚖️</div>
+      <h4>Desiree Soley</h4>
+      <span>Lead Immigration Solicitor</span>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">👨🏻‍💼</div>
+      <h4>James Mani</h4>
+      <span>Senior Caseworker</span>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">👩🏼‍💻</div>
+      <h4>Sofia Reyes</h4>
+      <span>AI Systems Lead</span>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">👨🏿‍💼</div>
+      <h4>Emmanuel Osei</h4>
+      <span>Appeals Specialist</span>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<div class="section-divider"></div>
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <span class="section-label">✦ Get in Touch</span>
+      <h2>Let's talk about <em>your case</em></h2>
+      <p>Every immigration journey is unique. Book a free, no-obligation consultation and let our team — human and AI — get to work for you.</p>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📍</div>
+        <div class="contact-detail-text">
+          <strong>Address</strong>
+          <span>12 Bishopsgate, London EC2N 4BQ</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📞</div>
+        <div class="contact-detail-text">
+          <strong>Telephone</strong>
+          <span>020 7946 0321</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">✉️</div>
+        <div class="contact-detail-text">
+          <strong>Email</strong>
+          <span>hello@scoleymanisolicitors.co.uk</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">⏰</div>
+        <div class="contact-detail-text">
+          <strong>Hours</strong>
+          <span>Mon–Fri 9am–6pm · Sat 10am–2pm</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Desiree"/>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Soley"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="hello@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+44 7700 000000"/>
+      </div>
+      <div class="form-group">
+        <label>Visa Type</label>
+        <select>
+          <option>Skilled Worker Visa</option>
+          <option>Family Visa</option>
+          <option>Student Visa</option>
+          <option>ILR / Settlement</option>
+          <option>British Citizenship</option>
+          <option>Business Visa</option>
+          <option>Appeal / Tribunal</option>
+          <option>Asylum</option>
+          <option>Visit Visa / ETA</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tell Us About Your Case</label>
+        <textarea placeholder="Briefly describe your situation — we'll take it from here..."></textarea>
+      </div>
+      <button class="form-submit" onclick="showToast('💌 Thank you — your enquiry has been received. We will be in touch within 24 hours.')">Send Enquiry 🌸</button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>Scoleymani <span>Solicitors</span></h3>
+        <p>AI-powered immigration law for the modern world. Regulated by the Solicitors Regulation Authority. SRA Number: 12345678.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Skilled Worker</a></li>
+          <li><a href="#services">Family Visas</a></li>
+          <li><a href="#services">ILR & Settlement</a></li>
+          <li><a href="#services">Citizenship</a></li>
+          <li><a href="#services">Appeals</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Firm</h4>
+        <ul>
+          <li><a href="#team">Our Team</a></li>
+          <li><a href="#">Case Studies</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Complaints</a></li>
+          <li><a href="#">SRA Regulations</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Scoleymani Solicitors. All rights reserved.</p>
+      <p class="footer-easter" id="footer-easter">Mia and Lily approved ⭐⭐</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Shake Shack Button -->
+<button class="shake-shack-btn float-element" id="shake-shack-btn" title="🍔" onclick="showToast('coca cola wiz ice 🥤')">🥤</button>
+
+<!-- Secret Pink Button -->
+<button class="secret-btn" id="secret-btn" onclick="openSecretModal()">click me 🌸</button>
+
+<!-- Chat Widget -->
+<div class="chat-widget">
+  <div class="chat-panel" id="chat-panel">
+    <div class="chat-header">
+      <div class="chat-avatar">🌸</div>
+      <div class="chat-header-text">
+        <strong>Scoleymani AI Assistant</strong>
+        <span><span class="chat-status"></span> Online — ready to help</span>
+      </div>
+      <button class="chat-close" onclick="toggleChat()">✕</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-typing" id="chat-typing">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+    </div>
+    <div class="chat-footer">
+      <input class="chat-input" id="chat-input" type="text" placeholder="Ask about visas, eligibility, timelines..."/>
+      <button class="chat-send" onclick="sendChat()">➤</button>
+    </div>
+  </div>
+  <button class="chat-bubble" onclick="toggleChat()">🌸</button>
+</div>
+
+<!-- Secret Modal -->
+<div class="secret-modal" id="secret-modal" onclick="closeModal(event)">
+  <div class="secret-modal-box">
+    <button class="modal-close" onclick="document.getElementById('secret-modal').classList.remove('open')">✕</button>
+    <span class="modal-emoji">🥺</span>
+    <h2>This one is just for you.</h2>
+    <p>I cannot wait to see you on <span class="pink-highlight">Saturday</span> babeh.<br/>propa built this for you. Every pixel, every easter egg, every little thing.<br/><br/>🌸</p>
+    <button class="btn-primary" style="width:100%;justify-content:center;" onclick="document.getElementById('secret-modal').classList.remove('open')">🥺 aww</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── PARTICLES ───────────────────────────────────────────────────────────────
+const canvas = document.getElementById('particle-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+function randomColor() {
+  const colors = ['rgba(255,182,213,', 'rgba(255,214,231,', 'rgba(244,114,168,', 'rgba(212,168,71,', 'rgba(245,230,184,'];
+  return colors[Math.floor(Math.random() * colors.length)];
+}
+
+for (let i = 0; i < 55; i++) {
+  particles.push({
+    x: Math.random() * 1000,
+    y: Math.random() * 1000,
+    r: Math.random() * 3 + 1,
+    color: randomColor(),
+    vx: (Math.random() - 0.5) * 0.4,
+    vy: (Math.random() - 0.5) * 0.4,
+    alpha: Math.random() * 0.5 + 0.1,
+    shape: Math.random() > 0.6 ? 'heart' : 'circle'
+  });
+}
+
+function drawHeart(cx, cy, size) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(size / 10, size / 10);
+  ctx.beginPath();
+  ctx.moveTo(0, -3);
+  ctx.bezierCurveTo(5, -8, 10, -3, 0, 5);
+  ctx.bezierCurveTo(-10, -3, -5, -8, 0, -3);
+  ctx.closePath();
+  ctx.restore();
+}
+
+function animateParticles() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    if (p.x < 0) p.x = W;
+    if (p.x > W) p.x = 0;
+    if (p.y < 0) p.y = H;
+    if (p.y > H) p.y = 0;
+    ctx.save();
+    ctx.globalAlpha = p.alpha;
+    ctx.fillStyle = p.color + p.alpha + ')';
+    if (p.shape === 'heart') {
+      drawHeart(p.x, p.y, p.r * 3);
+      ctx.fill();
+    } else {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// ─── NAV SCROLL ──────────────────────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 60);
+  // Footer easter egg
+  const footer = document.getElementById('footer');
+  const rect = footer.getBoundingClientRect();
+  if (rect.top < window.innerHeight - 80) {
+    document.getElementById('footer-easter').style.opacity = '1';
+  }
+});
+
+// ─── SCROLL REVEAL ───────────────────────────────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      const delay = entry.target.dataset.delay ? parseInt(entry.target.dataset.delay) : 0;
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, delay);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.feature-card, .service-card, .step, .testimonial-card, .reveal').forEach(el => observer.observe(el));
+
+// ─── HEART BURST (universal) ──────────────────────────────────────────────────
+function burstHearts(x, y) {
+  const emojis = ['💗','💕','💖','💓','🌸','✨','🌺','💝','🎀','💞'];
+  for (let i = 0; i < 30; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'heart-burst';
+    heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    const angle = (Math.random() * 360) * (Math.PI / 180);
+    const dist = 80 + Math.random() * 220;
+    heart.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+    heart.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+    heart.style.left = x + 'px';
+    heart.style.top = y + 'px';
+    heart.style.animationDelay = (Math.random() * 0.25) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 2000);
+  }
+}
+
+// Fire on every <a> and <button> — skip chat-close, chat-send, form-submit, secret-btn, shake-shack (they have their own handlers already)
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('a, button');
+  if (!el) return;
+
+  // Never block: chat input area controls, modal close, secret btn (has its own modal), shake shack (has its own toast)
+  const skip = ['chat-close','chat-send','chat-bubble','secret-btn','shake-shack-btn'];
+  if (skip.some(id => el.id === id || el.classList.contains(id))) return;
+
+  // Get click coordinates
+  const rect = el.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+
+  // Prevent navigation for <a> tags; keep hash-scroll working
+  if (el.tagName === 'A') {
+    const href = el.getAttribute('href') || '';
+    e.preventDefault();
+    if (href.startsWith('#') && href.length > 1) {
+      const target = document.querySelector(href);
+      if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 200);
+    }
+  }
+
+  burstHearts(cx, cy);
+});
+
+// Logo click also bursts
+document.getElementById('firm-name-logo').addEventListener('click', (e) => {
+  burstHearts(e.clientX, e.clientY);
+});
+
+// ─── TOAST ───────────────────────────────────────────────────────────────────
+let toastTimeout;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ─── SECRET MODAL ─────────────────────────────────────────────────────────────
+function openSecretModal() {
+  document.getElementById('secret-modal').classList.add('open');
+}
+function closeModal(e) {
+  if (e.target === document.getElementById('secret-modal')) {
+    document.getElementById('secret-modal').classList.remove('open');
+  }
+}
+
+// ─── CHAT ─────────────────────────────────────────────────────────────────────
+let chatOpen = false;
+let autoMsgSent = false;
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  const panel = document.getElementById('chat-panel');
+  if (chatOpen) {
+    panel.classList.add('open');
+    if (!autoMsgSent) {
+      autoMsgSent = true;
+      document.getElementById('chat-typing').classList.add('show');
+      setTimeout(() => {
+        document.getElementById('chat-typing').classList.remove('show');
+        addBotMsg('Welcome to Scoleymani Solicitors 🌸 — propa the best immigration firm in London');
+      }, 5000);
+    }
+  } else {
+    panel.classList.remove('open');
+  }
+}
+
+function addBotMsg(text) {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'chat-msg bot';
+  div.textContent = text;
+  msgs.insertBefore(div, document.getElementById('chat-typing'));
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addUserMsg(text) {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'chat-msg user';
+  div.textContent = text;
+  msgs.insertBefore(div, document.getElementById('chat-typing'));
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  const t = document.getElementById('chat-typing');
+  t.classList.add('show');
+  document.getElementById('chat-messages').scrollTop = 9999;
+}
+function hideTyping() {
+  document.getElementById('chat-typing').classList.remove('show');
+}
+
+const botResponses = {
+  'babeh': 'hi babeh 🥺 someone built this just for you',
+  'stinky cheez': 'I cannot confirm or deny but I have been reliably informed they are someone\'s absolute favourite 🧀',
+  'skilled worker': 'The Skilled Worker visa requires a job offer from an approved UK employer, a Certificate of Sponsorship, and meeting the salary threshold. Our team can guide you through every step. Would you like to book a consultation? 🌸',
+  'family': 'Family visas cover spouse, fiancé, dependent children, and family reunion applications. Success depends on financial requirements and relationship evidence. Our solicitors have a 98% success rate in this category.',
+  'student': 'Student visas require a CAS from a licensed UK institution. We help with the application, finances, and the switching to a Graduate visa once you\'re finished studying.',
+  'ilr': 'ILR requires continuous residence in the UK (usually 5 years), good character evidence, and passing the Life in the UK test. Our AI case tool will assess your eligibility instantly.',
+  'citizenship': 'British naturalisation requires 5 years of residency, ILR, good character, and the Language/Life in the UK requirements. The application takes 6–9 months on average.',
+  'appeal': 'Our appeals team has successfully overturned hundreds of UKVI refusals. If you have been refused, time is critical — contact us immediately and we will review your case.',
+  'asylum': 'Asylum claims are time-sensitive and emotionally complex. Our solicitors provide compassionate, expert support throughout the process, from initial claim to appeal if needed.',
+  'hello': 'Hello! Welcome to Scoleymani Solicitors. I\'m here to help with any immigration questions. What would you like to know? 🌸',
+  'hi': 'Hi there! How can Scoleymani Solicitors help you today? 🌸',
+  'help': 'I can help with information about UK visas, ILR, citizenship, appeals, and more. You can also type a keyword like "skilled worker", "family", or "student" to learn more.',
+  'cost': 'Our fees vary by case complexity. We offer a free 30-minute consultation so you understand the costs before committing. Would you like to book one?',
+  'fees': 'We provide transparent, fixed-fee quotes after your free initial consultation. No hidden charges — ever.',
+  'contact': 'You can reach us at hello@scoleymanisolicitors.co.uk or call 020 7946 0321. Our offices are open Mon–Fri 9am–6pm and Sat 10am–2pm.',
+  'thank': 'You\'re very welcome! Is there anything else I can help you with? 🌸',
+  'thanks': 'Of course! Let us know if you need anything else. 🌸',
+};
+
+function getChatResponse(msg) {
+  const lower = msg.toLowerCase().trim();
+  for (const [key, val] of Object.entries(botResponses)) {
+    if (lower.includes(key)) return val;
+  }
+  return 'That\'s a great question for our legal team. Our solicitors specialise in all areas of UK immigration law. Book a free consultation and we\'ll give you expert advice tailored to your situation. 🌸';
+}
+
+function sendChat() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  addUserMsg(text);
+  input.value = '';
+  showTyping();
+  setTimeout(() => {
+    hideTyping();
+    addBotMsg(getChatResponse(text));
+  }, 1000 + Math.random() * 600);
+}
+
+document.getElementById('chat-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') sendChat();
+});
+</script>
+</body>
+</html>
